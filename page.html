@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#11173a">
+<title>Family Secret Santa</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath id='a' d='M0-40 12-16 38-12 19 6 24 32 0 20-24 32-19 6-38-12-12-16Z' fill='%23c23246' stroke='%23dfa35a' stroke-width='14' stroke-linejoin='round'/%3E%3Cpath d='M0-40 12-16 38-12 19 6 24 32 0 20-24 32-19 6-38-12-12-16Z' fill='%23c23246'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Berkshire+Swash&family=Kalam:wght@700&display=swap">
+<style nonce="NONCE">
+/* Signed out, you're outside in the snow at dusk. Signed in, you're inside by the stove. */
+:root{color-scheme:light;--ink:#232445;--line:#a9b0d4;--sun:#ffc14d;--berry:#b02a40;--snow:#dbe1f6;--slate:#2b3146;--cream:#fff3df}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;position:relative;background:var(--snow);color:var(--ink);font:18px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+body.home{background:var(--slate);color:var(--cream)}
+h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(39px,8.4vw,64px)}h2{font-size:32px}p{margin:0;max-width:56ch}
+
+.scene{position:relative;overflow:hidden;flex:none}.scene>svg{display:block;width:100%;height:100%;pointer-events:none}
+.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:url({{GRAIN}})}
+#outside{height:max(470px,43.75vw);background:var(--snow)}
+#inside{height:clamp(320px,31vw,600px);display:none}
+body:not(.home) #outside::after{background:linear-gradient(#dbe1f600 86%,var(--snow)),url({{GRAIN}})}
+.home #inside{display:block}.home #outside{order:2;height:max(400px,43.75vw)}.home #family{order:3}.home #foot{order:4}
+.lit{opacity:0;transition:opacity 1.1s}.lit.on{opacity:1}
+#litNote{position:absolute;inset:26px 16px auto;margin:auto;text-align:center;color:var(--cream);font-size:20px;text-wrap:balance}
+body:not(.home) #litNote{display:none}
+.snow,.snow::before{position:absolute;inset:-240px 0 0;pointer-events:none;background-image:radial-gradient(circle at 30px 40px,#fff 1.8px,#fff0 2.4px),radial-gradient(circle at 130px 90px,#fff 1.3px,#fff0 1.9px),radial-gradient(circle at 80px 170px,#fff 2.2px,#fff0 2.8px),radial-gradient(circle at 200px 210px,#fff 1.5px,#fff0 2.1px);background-size:240px 240px;opacity:.8;animation:fall 13s linear infinite}
+.snow::before{content:"";inset:0;background-size:170px 240px;background-position:60px 0;opacity:.6;animation-duration:19s}
+@keyframes fall{to{transform:translateY(240px)}}
+.fire{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.7s ease-in-out infinite alternate}.fire.b{animation-duration:1.1s}
+@keyframes flick{0%{transform:scale(1,1)}40%{transform:scale(.96,1.07)}70%{transform:scale(1.03,.95)}100%{transform:scale(.98,1.04)}}
+#ele{pointer-events:auto;cursor:pointer;outline:none}#ele:focus-visible rect{stroke:#f0941f;stroke-width:3}.step{transition:transform .6s cubic-bezier(.3,1.5,.5,1)}.found .step{transform:translate(12px,-3px)}
+
+main{flex:1;width:100%;max-width:1100px;margin-inline:auto;padding:0 max(4vw,16px) 48px;display:grid;gap:24px;align-content:start;position:relative}
+body:not(.home) main{margin-top:-34px}
+#outside header{position:absolute;inset:26px 16px auto;text-align:center;color:var(--cream)}#outside header p{margin-inline:auto}
+.lead{font-size:20px;margin-top:10px;text-wrap:balance}
+.home main{padding-top:28px}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:22px 20px;display:grid;gap:16px;max-width:460px;width:100%;box-shadow:0 10px 30px #232b5e2e}
+body:not(.home) .card{margin-inline:auto}
+label{display:grid;gap:4px;font-weight:700}label small{font-weight:400;font-size:16px}
+input,textarea{font:inherit;font-weight:400;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:92px;resize:vertical}
+button{font:inherit;color:inherit;font-weight:700;min-height:46px;padding:9px 18px;border:0;border-radius:10px;background:none;cursor:pointer}
+button:disabled{opacity:.6;cursor:progress}
+.go{background:var(--sun);color:var(--ink)}.txt{padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
+:focus-visible{outline:3px solid #f0941f;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.err{color:#a50f24;font-weight:700}.err:empty{display:none}
+.note{background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;font-weight:500;max-width:460px;width:100%}
+body:not(.home) .note{margin-inline:auto}
+
+#env{position:relative;display:block;width:100%;max-width:460px;padding:0;border-radius:10px;color:var(--ink);transition:transform .2s}
+#env:hover{transform:translateY(-3px) rotate(-.6deg)}#env>svg{display:block;width:100%}
+#envCookie{position:absolute;inset:22% 0 auto;margin:auto;width:33%;aspect-ratio:1}#envCookie svg{display:block;width:100%;height:100%;transform:rotate(-7deg)}
+#envName{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);max-width:90%;padding:0 12px;background:#fffaf0;border-radius:6px;font:700 clamp(22px,6vw,28px)/1.2 Kalam,cursive;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#open{animation:up .55s cubic-bezier(.2,.9,.3,1.1)}
+#open h2{font-size:clamp(42px,12vw,60px);color:var(--berry)}#openNotes{white-space:pre-wrap;overflow-wrap:anywhere;border-top:2px dashed var(--line);padding-top:14px}
+@keyframes up{from{transform:translateY(50px) scale(.95);opacity:0}}
+#past{font-size:20px}
+
+.band{background:#232b5a;color:#f3f4fd;padding:36px 0}
+.band .in{width:100%;max-width:1100px;margin-inline:auto;padding-inline:max(4vw,16px);display:grid;gap:18px}
+#foot{padding-block:16px}#family:not([hidden])+#foot{border-top:1px solid #ffffff33}
+ul{list-style:none;margin:0;padding:0}
+#people li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff33}
+#people svg{display:block;width:56px;height:56px}
+#people b,#people small{display:block;overflow-wrap:anywhere}#people b{font-size:20px}#people small{font-size:16px;opacity:.88}
+.grow{flex:1 1 220px}#link{max-width:460px}
+dialog{border:0;border-radius:16px;padding:22px 20px;width:min(460px,calc(100vw - 24px));background:#fff;color:var(--ink)}dialog::backdrop{background:#0d1233cc}
+dialog>*+*{margin-top:14px}
+#egg{position:fixed;inset:auto 16px max(18px,env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:#fff;color:var(--ink);border-radius:12px;padding:12px 18px;font-weight:700;box-shadow:0 8px 28px #0006;z-index:5}
+
+@media(max-width:560px){#people li{grid-template-columns:56px minmax(0,1fr)}#people .row{grid-column:2;gap:16px;margin-left:-4px}}
+@media(min-width:820px){.home main{grid-template-columns:minmax(0,1fr) minmax(0,460px);column-gap:56px}.home main>.note,.home header,.home #pastBox{grid-column:1}.home #vHome{grid-column:2;grid-row:1/4}}
+@media(min-width:1000px){body:not(.home) main{max-width:none;margin-top:-20vw;padding-left:24px}body:not(.home) .card,body:not(.home) .note{margin:0;max-width:384px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scene" id="outside">{{OUTSIDE}}<div class="snow"></div><p id="litNote"></p>
+  <header id="top"><h1>Secret Santa <span id="yr"></span></h1><p class="lead" id="lead">Coming up the path…</p></header>
+</div>
+<div class="scene" id="inside" aria-hidden="true">{{INSIDE}}</div>
+
+<main>
+  <p class="note" id="note" role="status" hidden></p>
+
+  <form class="card" id="vSignup" hidden>
+    <h2>Come on in</h2>
+    <label>Your name<input id="suName" name="name" autocomplete="name" maxlength="60" required></label>
+    <label>Email<input id="suEmail" name="email" type="email" autocomplete="username" maxlength="200" required></label>
+    <label>Password<small>At least 8 characters.</small><input id="suPass" name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <p class="err" role="alert"></p>
+    <div class="row"><button class="go">Sign up</button><button type="button" class="txt" data-go="login" id="toLogin">I already signed up</button></div>
+  </form>
+
+  <form class="card" id="vLogin" hidden>
+    <h2>Welcome back</h2>
+    <label>Email<input id="liEmail" name="email" type="email" autocomplete="username" maxlength="200" required></label>
+    <label>Password<input id="liPass" name="password" type="password" autocomplete="current-password" required></label>
+    <p class="err" role="alert"></p>
+    <div class="row"><button class="go">Sign in</button><button type="button" class="txt" data-go="signup" id="toSignup">I’m new here</button></div>
+    <p id="loginHelp"></p>
+  </form>
+
+  <form class="card" id="vReset" hidden>
+    <h2>Pick a new password</h2>
+    <label>Email<input id="rsEmail" name="email" type="email" autocomplete="username" readonly></label>
+    <label>New password<small>At least 8 characters.</small><input id="rsPass" name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+    <p class="err" role="alert"></p>
+    <div class="row"><button class="go">Save password</button></div>
+  </form>
+
+  <div id="vHome" hidden>
+    <button id="env" type="button" hidden aria-label="Open your envelope">
+      <svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" rx="5" fill="#fffaf0"/><path d="M0 0H200V6L108 86Q100 93 92 86L0 6Z" fill="#232445" opacity=".12"/><path d="M2 138 84 72M198 138 116 72" stroke="#232445" stroke-opacity=".15" stroke-width="2"/><path d="M6 0H194Q200 0 197 4L107 80Q100 86 93 80L3 4Q0 0 6 0Z" fill="#fffaf0"/><path d="M3 4 93 80Q100 86 107 80L197 4" fill="none" stroke="#232445" stroke-opacity=".2" stroke-width="1.5"/><path d="M0 54H200M100 0V140" stroke="#fff" stroke-width="3.4"/><path d="M0 54H200M100 0V140" stroke="#c23246" stroke-width="3.4" stroke-dasharray="4.5 5"/></svg>
+      <span id="envCookie"></span><span id="envName"></span>
+    </button>
+    <section class="card" id="open" hidden>
+      <div><p>You’re giving to</p><h2 id="openWho"></h2></div>
+      <p id="openNotes"></p>
+      <div class="row"><button type="button" class="go" id="bHide">Close envelope</button><button type="button" class="txt" id="bEdit">Change</button></div>
+    </section>
+    <form class="card" id="fPick" hidden>
+      <h2 id="hPick">Who do you have?</h2>
+      <label>Their name<input id="pWho" maxlength="80" autocomplete="off" required></label>
+      <label>Gift ideas<small>Only you see these. Add to them all year.</small><textarea id="pNotes" maxlength="2000"></textarea></label>
+      <p class="err" role="alert"></p>
+      <div class="row"><button class="go">Save</button><button type="button" id="bCancel">Cancel</button></div>
+    </form>
+  </div>
+  <div id="pastBox" hidden><h2>Past years</h2><ul id="past"></ul></div>
+</main>
+
+<section class="band" id="family" hidden><div class="in">
+  <div><h2>Your family</h2><p class="lead">Send this link to everyone who’s playing. They need it to sign up.</p></div>
+  <div class="row"><input id="link" class="grow" readonly aria-label="Family sign-up link"><button type="button" class="go" id="bCopy">Copy link</button></div>
+  <p>You can see who has saved an answer, but not what it is.</p>
+  <ul id="people"></ul>
+  <div><button type="button" class="txt" id="bNewCode">Replace the family link</button></div>
+</div></section>
+<section class="band" id="foot" hidden><div class="in"><div class="row"><span id="meMail"></span><button type="button" class="txt" id="bOut">Sign out</button></div></div></section>
+
+<dialog id="dReset" aria-labelledby="hReset">
+  <h2 id="hReset"></h2>
+  <p>Send this link privately, by text for example. It works once and lasts 3 days.</p>
+  <input id="resetLink" readonly aria-label="Password reset link">
+  <div class="row"><button type="button" class="go" id="bCopyReset">Copy link</button><button type="button" id="bCloseReset">Done</button></div>
+</dialog>
+<p id="egg" role="status" hidden></p>
+
+<script nonce="NONCE">
+{
+const $ = (i) => document.getElementById(i);
+const VIEWS = ["vSignup", "vLogin", "vReset", "vHome"], WINDOWS = 12;
+let me = null, fresh = false, code = "", token = "", eggTimer;
+
+const api = async (path, body) => {
+  let r;
+  try { r = await fetch("/api/" + path, body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) } : {}); }
+  catch { throw new Error("No connection. Check your internet and try again."); }
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "Something went wrong. Try again.");
+  return d;
+};
+const clean = (s) => s.trim().toLowerCase();
+// The password never leaves this browser: it is stretched here and only the result is sent.
+const stretch = async (email, pass) => {
+  const e = new TextEncoder(), k = await crypto.subtle.importKey("raw", e.encode(pass.normalize("NFKC")), "PBKDF2", false, ["deriveBits"]);
+  const b = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: e.encode("secret-santa:" + email), iterations: 600000 }, k, 256);
+  return Array.from(new Uint8Array(b), (x) => x.toString(16).padStart(2, "0")).join("");
+};
+const note = (t) => { $("note").textContent = t || ""; $("note").hidden = !t; };
+const day = (t) => new Date(t).toLocaleDateString(undefined, { month: "long", day: "numeric" });
+const el = (tag, text, cls) => { const n = document.createElement(tag); if (text != null) n.textContent = text; if (cls) n.className = cls; return n; };
+const copy = async (input, button) => {
+  input.focus(); input.select();
+  try { await navigator.clipboard.writeText(input.value); } catch { document.execCommand("copy"); }
+  const was = button.textContent; button.textContent = "Copied"; setTimeout(() => { button.textContent = was; }, 1600);
+};
+
+/* outside or inside, and how many windows are lit */
+const show = (v) => {
+  const home = v === "vHome";
+  for (const x of VIEWS) $(x).hidden = x !== v;
+  document.body.classList.toggle("home", home);
+  if (home) document.querySelector("main").prepend($("top")); else $("outside").append($("top"));
+  $("family").hidden = !(home && me.owner); $("foot").hidden = !home; if (!home) $("pastBox").hidden = true;
+};
+const lights = (n) => {
+  document.querySelectorAll(".lit").forEach((g) => { const w = +g.dataset.w; setTimeout(() => g.classList.toggle("on", w <= n), 350 + w * 170); });
+  $("litNote").textContent = !n ? "The windows are dark tonight. One lights up each time someone saves who they have."
+    : n > WINDOWS ? "Every window’s lit. " + n + " people have saved who they have."
+    : n + (n === 1 ? " window’s" : " windows") + " lit, one for everyone who’s saved who they have.";
+};
+/* everyone gets their own iced sugar cookie */
+const ICING = ["#c23246", "#2f7a63", "#5d86b8", "#e58aa0", "#7c62a8", "#f4f4fd"];
+const cookie = (id) => {
+  let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg"), u = document.createElementNS(ns, "use");
+  s.setAttribute("viewBox", "-50 -50 100 100"); s.setAttribute("aria-hidden", "true");
+  for (const [k, v] of [["href", "#ck" + (h % 7)], ["x", -50], ["y", -50], ["width", 100], ["height", 100], ["color", ICING[(h >>> 4) % ICING.length]]]) u.setAttribute(k, v);
+  s.append(u); return s;
+};
+const elephant = () => {
+  $("ele").classList.add("found"); $("egg").textContent = "You found the white elephant! No, you can’t trade it."; $("egg").hidden = false;
+  clearTimeout(eggTimer); eggTimer = setTimeout(() => { $("egg").hidden = true; $("ele").classList.remove("found"); }, 5000);
+};
+
+/* what each screen says */
+const pickMode = (mode) => {
+  $("env").hidden = mode !== "sealed"; $("open").hidden = mode !== "open"; $("fPick").hidden = mode !== "edit";
+  if (mode === "edit") { const p = me.pick; $("pWho").value = p ? p.person : ""; $("pNotes").value = p ? p.notes : ""; $("hPick").textContent = p ? "Change your answer" : "Who do you have?"; $("bCancel").hidden = !p; $("fPick").querySelector(".err").textContent = ""; }
+  if (mode === "open") { $("openWho").textContent = me.pick.person; $("openNotes").textContent = me.pick.notes || "No gift ideas yet."; }
+};
+const leadHome = () => { $("lead").textContent = me.pick ? "Hi " + me.name + ". Warm up by the stove, then tap your envelope to see who you have." : "Hi " + me.name + ". Save who you have, then come back and look any time."; };
+const home = (d) => {
+  me = d.me; fresh = false; $("yr").textContent = d.year;
+  leadHome(); $("envName").textContent = me.name; $("envCookie").replaceChildren(cookie(me.id)); $("meMail").textContent = "Signed in as " + me.email;
+  note(me.resetAt && Date.now() - me.resetAt < 6e9 ? "Your password was reset on " + day(me.resetAt) + ". If that wasn’t you, tell your organizer." : "");
+  $("pastBox").hidden = !me.past.length;
+  $("past").replaceChildren(...me.past.map((p) => el("li", p.year + ": " + p.person)));
+  if (me.owner) family(d);
+  show("vHome"); pickMode(me.pick ? "sealed" : "edit"); lights(d.lit);
+};
+const family = (d) => {
+  $("link").value = location.origin + "/#join=" + d.code;
+  $("people").replaceChildren(...d.family.map((p) => {
+    const li = el("li"), who = el("div"), acts = el("div", null, "row");
+    who.append(el("b", p.name), el("small", p.email), el("small", p.saved ? "Answer saved" : "No answer yet"));
+    const r = el("button", "Reset password", "txt"); r.type = "button"; r.onclick = () => resetFor(p); acts.append(r);
+    if (p.id !== me.id) { const x = el("button", "Remove", "txt"); x.type = "button"; x.setAttribute("aria-label", "Remove " + p.name); x.onclick = () => removeOne(p); acts.append(x); }
+    li.append(cookie(p.id), who, acts); return li;
+  }));
+};
+const signedOut = (d) => {
+  me = null; fresh = d.fresh; $("yr").textContent = d.year; note(""); lights(d.lit);
+  const h = location.hash.slice(1);
+  code = h.startsWith("join=") ? h.slice(5) : code; token = h.startsWith("reset=") ? h.slice(6) : "";
+  if (token) return startReset();
+  if (fresh) { $("lead").textContent = "You’re the first one home. Sign up, and you’ll get a link to send your family."; $("toLogin").hidden = true; return show("vSignup"); }
+  $("lead").textContent = "Save who you have, then look it up whenever you forget.";
+  $("toLogin").hidden = false; $("toSignup").hidden = !code;
+  $("loginHelp").textContent = code ? "Forgot your password? Ask your organizer for a reset link." : "New here, or forgot your password? Ask your organizer for a link.";
+  show(code ? "vSignup" : "vLogin");
+};
+const startReset = async () => {
+  try { const d = await api("reset-info", { token }); $("lead").textContent = "Hi " + d.name + ". Pick a new password to get back in."; $("rsEmail").value = d.email; show("vReset"); }
+  catch (e) { history.replaceState(null, "", "/"); await load(); note(e.message); }
+};
+const load = async () => {
+  try { const d = await api("me"); if (d.me && !location.hash.startsWith("#reset=")) home(d); else signedOut(d); }
+  catch (e) { $("lead").textContent = e.message; }
+};
+
+/* forms */
+const form = (id, fn) => $(id).addEventListener("submit", async (ev) => {
+  ev.preventDefault();
+  const err = $(id).querySelector(".err"), b = $(id).querySelector(".go"), was = b.textContent;
+  err.textContent = ""; b.disabled = true; b.textContent = "One moment…";
+  try { await fn(); } catch (e) { err.textContent = e.message; }
+  b.disabled = false; b.textContent = was;
+});
+const entered = (d) => { for (const i of ["suPass", "liPass", "rsPass"]) $(i).value = ""; history.replaceState(null, "", "/"); home(d); scrollTo(0, 0); };
+form("vSignup", async () => { const m = clean($("suEmail").value); entered(await api("signup", { name: $("suName").value.trim(), email: m, key: await stretch(m, $("suPass").value), code })); });
+form("vLogin", async () => { const m = clean($("liEmail").value); entered(await api("login", { email: m, key: await stretch(m, $("liPass").value) })); });
+form("vReset", async () => { entered(await api("reset", { token, key: await stretch($("rsEmail").value, $("rsPass").value) })); });
+form("fPick", async () => {
+  const d = await api("pick", { person: $("pWho").value.trim(), notes: $("pNotes").value.trim() });
+  me.pick = d.pick; leadHome(); pickMode("open"); lights(d.lit);
+  if (me.owner) api("me").then((x) => { if (x.me) family(x); }).catch(() => {});
+});
+
+/* buttons */
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) show(b.dataset.go === "login" ? "vLogin" : "vSignup"); });
+$("ele").addEventListener("click", (e) => { elephant(); if (e.detail) $("ele").blur(); });
+$("ele").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elephant(); } });
+$("env").onclick = () => { pickMode("open"); $("bHide").focus(); };
+$("bHide").onclick = () => { pickMode("sealed"); $("env").focus(); };
+$("bEdit").onclick = () => { pickMode("edit"); $("pWho").focus(); };
+$("bCancel").onclick = () => pickMode("sealed");
+$("bCopy").onclick = () => copy($("link"), $("bCopy"));
+$("bCopyReset").onclick = () => copy($("resetLink"), $("bCopyReset"));
+$("bCloseReset").onclick = () => $("dReset").close();
+$("bOut").onclick = async () => { try { await api("logout", {}); me = null; code = ""; await load(); scrollTo(0, 0); } catch (e) { note(e.message); } };
+$("bNewCode").onclick = async () => {
+  if (!confirm("Replace the family link? The old one stops working. People who already signed up aren’t affected.")) return;
+  try { const d = await api("new-code", {}); $("link").value = location.origin + "/#join=" + d.code; } catch (e) { note(e.message); }
+};
+const resetFor = async (p) => {
+  try { const d = await api("reset-link", { id: p.id }); $("hReset").textContent = "New password for " + p.name; $("resetLink").value = location.origin + "/#reset=" + d.token; $("dReset").showModal(); } catch (e) { note(e.message); scrollTo(0, 0); }
+};
+const removeOne = async (p) => {
+  if (!confirm("Remove " + p.name + " and their saved answers? This can’t be undone.")) return;
+  try { const d = await api("remove", { id: p.id }); family(d); lights(d.lit); } catch (e) { note(e.message); scrollTo(0, 0); }
+};
+addEventListener("hashchange", load);
+history.scrollRestoration = "manual";
+load();
+}
+</script>
+</body>
+</html>
