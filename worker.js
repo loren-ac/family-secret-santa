@@ -1,16 +1,15 @@
 // Family Secret Santa: a small website on Cloudflare Workers with a D1 database.
-// page.html is the page, art/ holds its two drawings, and this file handles accounts and answers.
+// page.html is the page, stage.txt moves the scene, public/s1 holds the pictures, and this file handles accounts and answers.
 //
 // IF THE ORGANIZER FORGETS THEIR PASSWORD
 //   In the D1 database's Console, run:  UPDATE users SET hash = '' WHERE owner = 1;
 //   Then sign in straight away with your email and the new password you want.
 
 import page from "./page.html";
-import outside from "./art/outside.html";
-import inside from "./art/inside.html";
-import grain from "./art/grain.txt";
+import stage from "./stage.txt";
+import spots from "./spots.json";
 
-const PAGE = page.replace("{{OUTSIDE}}", () => outside).replace("{{INSIDE}}", () => inside).replaceAll("{{GRAIN}}", () => grain.trim());
+const PAGE = page.replace("{{STAGE}}", () => stage).replace("{{SPOTS}}", () => JSON.stringify(spots));
 
 const TABLES = [
   "CREATE TABLE IF NOT EXISTS users (id TEXT PRIMARY KEY, email TEXT UNIQUE NOT NULL, name TEXT NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL, owner INTEGER NOT NULL DEFAULT 0, created INTEGER NOT NULL, reset_at INTEGER)",
@@ -241,7 +240,7 @@ export default {
         headers: {
           ...HEADERS,
           "content-type": "text/html; charset=utf-8",
-          "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
+          "content-security-policy": `default-src 'none'; script-src 'nonce-${nonce}'; style-src 'nonce-${nonce}' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'`,
         },
       });
     } catch (e) {

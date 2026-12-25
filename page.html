@@ -4,86 +4,98 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#11173a">
+<meta name="theme-color" content="#12143a">
 <title>Family Secret Santa</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath id='a' d='M0-40 12-16 38-12 19 6 24 32 0 20-24 32-19 6-38-12-12-16Z' fill='%23c23246' stroke='%23dfa35a' stroke-width='14' stroke-linejoin='round'/%3E%3Cpath d='M0-40 12-16 38-12 19 6 24 32 0 20-24 32-19 6-38-12-12-16Z' fill='%23c23246'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Berkshire+Swash&family=Kalam:wght@700&display=swap">
 <style nonce="NONCE">
-/* Signed out, you're outside in the snow at dusk. Signed in, you're inside by the stove. */
-:root{color-scheme:light;--ink:#232445;--line:#a9b0d4;--sun:#ffc14d;--berry:#b02a40;--snow:#dbe1f6;--slate:#2b3146;--cream:#fff3df}
+/* Signed out, you're outside on the path at dusk. Signed in, you're inside by the stove. */
+:root{color-scheme:dark;--ink:#2a1a22;--cream:#fff2dc;--sun:#ffc56b;--glass:#1a1636c4;--edge:#ffdca638;--field:#ffffff14}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;position:relative;background:var(--snow);color:var(--ink);font:18px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
-body.home{background:var(--slate);color:var(--cream)}
+html{background:#12143a}
+body{margin:0;min-height:100svh;color:var(--cream);font:18px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:#0000}
 h1,h2{font-family:"Berkshire Swash",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-h1{font-size:clamp(39px,8.4vw,64px)}h2{font-size:32px}p{margin:0;max-width:56ch}
+h1{font-size:clamp(42px,11.5vw,76px);text-shadow:0 2px 0 #3a1d3f,0 0 34px #ffb45a8c,0 6px 24px #0a0826cc}h2{font-size:31px}p{margin:0;max-width:56ch}
 
-.scene{position:relative;overflow:hidden;flex:none}.scene>svg{display:block;width:100%;height:100%;pointer-events:none}
-.scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:url({{GRAIN}})}
-#outside{height:max(470px,43.75vw);background:var(--snow)}
-#inside{height:clamp(320px,31vw,600px);display:none}
-body:not(.home) #outside::after{background:linear-gradient(#dbe1f600 86%,var(--snow)),url({{GRAIN}})}
-.home #inside{display:block}.home #outside{order:2;height:max(400px,43.75vw)}.home #family{order:3}.home #foot{order:4}
-.lit{opacity:0;transition:opacity 1.1s}.lit.on{opacity:1}
-#litNote{position:absolute;inset:26px 16px auto;margin:auto;text-align:center;color:var(--cream);font-size:20px;text-wrap:balance}
-body:not(.home) #litNote{display:none}
-.snow,.snow::before{position:absolute;inset:-240px 0 0;pointer-events:none;background-image:radial-gradient(circle at 30px 40px,#fff 1.8px,#fff0 2.4px),radial-gradient(circle at 130px 90px,#fff 1.3px,#fff0 1.9px),radial-gradient(circle at 80px 170px,#fff 2.2px,#fff0 2.8px),radial-gradient(circle at 200px 210px,#fff 1.5px,#fff0 2.1px);background-size:240px 240px;opacity:.8;animation:fall 13s linear infinite}
-.snow::before{content:"";inset:0;background-size:170px 240px;background-position:60px 0;opacity:.6;animation-duration:19s}
-@keyframes fall{to{transform:translateY(240px)}}
-.fire{transform-box:fill-box;transform-origin:50% 100%;animation:flick 1.7s ease-in-out infinite alternate}.fire.b{animation-duration:1.1s}
-@keyframes flick{0%{transform:scale(1,1)}40%{transform:scale(.96,1.07)}70%{transform:scale(1.03,.95)}100%{transform:scale(.98,1.04)}}
-#ele{pointer-events:auto;cursor:pointer;outline:none}#ele:focus-visible rect{stroke:#f0941f;stroke-width:3}.step{transition:transform .6s cubic-bezier(.3,1.5,.5,1)}.found .step{transform:translate(12px,-3px)}
+/* the scene */
+#stage{position:fixed;inset:0;height:100lvh;overflow:hidden;background:linear-gradient(#141640,#4b3672 46%,#a35c84 56%,#6d6390 62%,#454468);z-index:-1}
+body.home #stage{background:linear-gradient(#5b3d22,#2b1a12 40%,#4a2a17)}
+#stage canvas,#stage img{position:absolute;inset:0;width:100%;height:100%;display:block}#stage img{object-fit:cover}
+#shade{position:absolute;inset:0;background:linear-gradient(#0c0b2ba8,#0c0b2b00 30%),linear-gradient(#0c0b2b00 58%,#0c0b2b8c);transition:background 1s}
+.home:not(.peek) #shade{background:linear-gradient(#1a0c06c9,#1a0c0600 34%),linear-gradient(#1a0c0600 56%,#1a0c06a3)}
+#dim{position:absolute;inset:0;background:#0d0b26;opacity:0}
 
-main{flex:1;width:100%;max-width:1100px;margin-inline:auto;padding:0 max(4vw,16px) 48px;display:grid;gap:24px;align-content:start;position:relative}
-body:not(.home) main{margin-top:-34px}
-#outside header{position:absolute;inset:26px 16px auto;text-align:center;color:var(--cream)}#outside header p{margin-inline:auto}
-.lead{font-size:20px;margin-top:10px;text-wrap:balance}
-.home main{padding-top:28px}
-.card{background:#fff;color:var(--ink);border-radius:16px;padding:22px 20px;display:grid;gap:16px;max-width:460px;width:100%;box-shadow:0 10px 30px #232b5e2e}
-body:not(.home) .card{margin-inline:auto}
-label{display:grid;gap:4px;font-weight:700}label small{font-weight:400;font-size:16px}
-input,textarea{font:inherit;font-weight:400;width:100%;min-height:48px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+/* title, dialog boxes, buttons */
+#top{text-align:center;padding:max(26px,env(safe-area-inset-top)) 16px 0}
+.lead{font-size:20px;margin:8px auto 0;text-wrap:balance;text-shadow:0 1px 10px #0a0826}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:14px;padding:7px 16px 7px 12px;min-height:40px;border-radius:99px;background:#1a1636a8;border:1px solid var(--edge);font-weight:700;font-size:17px;color:var(--cream)}
+.pill i{width:16px;height:20px;border-radius:2px;background:linear-gradient(#ffe9b0,#ffb14d);box-shadow:0 0 12px #ffb14d,inset 0 0 0 2px #fff4dc,inset 0 0 0 3px #a8662a66}
+button.pill{min-height:46px;cursor:pointer}
+main{width:100%;max-width:472px;margin-inline:auto;padding:0 16px 40px;display:grid;gap:18px;position:relative}
+body.out:not(.peek) #top{min-height:61svh}body.home:not(.peek) #top{min-height:calc(100svh - min(38svh,296px))}
+.card,.band .in,.note,dialog{background:var(--glass);border:1px solid var(--edge);border-radius:22px;box-shadow:inset 0 1px 0 #ffffff26,0 18px 50px #07051ca6;-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.card{padding:22px 20px 24px;display:grid;gap:15px;animation:up .6s cubic-bezier(.2,.9,.3,1.12)}
+@keyframes up{from{transform:translateY(46px) scale(.96);opacity:0}}
+label{display:grid;gap:5px;font-weight:700}label small{font-weight:400;font-size:16px;opacity:.85}
+input,textarea{font:inherit;font-weight:400;width:100%;min-height:50px;padding:10px 14px;border:1.5px solid #ffe3b85c;border-radius:13px;background:var(--field);color:#fff}
+input:focus,textarea:focus{background:#ffffff24;border-color:var(--sun)}
+input:-webkit-autofill{-webkit-text-fill-color:#fff;box-shadow:inset 0 0 0 60px #3a3158}
 textarea{min-height:92px;resize:vertical}
-button{font:inherit;color:inherit;font-weight:700;min-height:46px;padding:9px 18px;border:0;border-radius:10px;background:none;cursor:pointer}
-button:disabled{opacity:.6;cursor:progress}
-.go{background:var(--sun);color:var(--ink)}.txt{padding-inline:4px;text-decoration:underline;text-underline-offset:3px}
-:focus-visible{outline:3px solid #f0941f;outline-offset:3px}
-.row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
-.err{color:#a50f24;font-weight:700}.err:empty{display:none}
-.note{background:#fff;color:var(--ink);border-radius:12px;padding:12px 16px;font-weight:500;max-width:460px;width:100%}
-body:not(.home) .note{margin-inline:auto}
+button{font:inherit;color:inherit;font-weight:700;min-height:46px;padding:9px 18px;border:0;border-radius:14px;background:none;cursor:pointer}
+button:disabled{opacity:.65;cursor:progress}
+.go{min-height:52px;padding-inline:24px;color:var(--ink);background:linear-gradient(#ffdf9e,#ffb95c);box-shadow:inset 0 1.5px 0 #fff6df,0 5px 0 #b06a26,0 10px 24px #0006;transition:transform .08s,box-shadow .08s}
+.go:active:not(:disabled){transform:translateY(4px);box-shadow:inset 0 1.5px 0 #fff6df,0 1px 0 #b06a26,0 4px 10px #0006}
+.txt{padding-inline:4px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#ffd79a}
+:focus-visible{outline:3px solid #ffd58a;outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center}
+.err{color:#ffb7a8;font-weight:700}.err:empty{display:none}
+.note{padding:12px 16px;font-weight:500;border-radius:16px}
 
-#env{position:relative;display:block;width:100%;max-width:460px;padding:0;border-radius:10px;color:var(--ink);transition:transform .2s}
-#env:hover{transform:translateY(-3px) rotate(-.6deg)}#env>svg{display:block;width:100%}
-#envCookie{position:absolute;inset:22% 0 auto;margin:auto;width:33%;aspect-ratio:1}#envCookie svg{display:block;width:100%;height:100%;transform:rotate(-7deg)}
-#envName{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);max-width:90%;padding:0 12px;background:#fffaf0;border-radius:6px;font:700 clamp(22px,6vw,28px)/1.2 Kalam,cursive;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#open{animation:up .55s cubic-bezier(.2,.9,.3,1.1)}
-#open h2{font-size:clamp(42px,12vw,60px);color:var(--berry)}#openNotes{white-space:pre-wrap;overflow-wrap:anywhere;border-top:2px dashed var(--line);padding-top:14px}
-@keyframes up{from{transform:translateY(50px) scale(.95);opacity:0}}
-#past{font-size:20px}
+/* the envelope */
+#env{position:relative;display:block;width:min(100%,336px);margin-inline:auto;padding:0;border-radius:12px;color:var(--ink);filter:drop-shadow(0 16px 22px #0a0302b8);animation:bob 5s ease-in-out infinite;transition:transform .35s,opacity .35s}
+@keyframes bob{50%{translate:0 -6px;rotate:-.7deg}}
+#env img{display:block;width:100%;height:auto}#env #envCookie{position:absolute;inset:25% 0 auto;margin:auto;width:35%;aspect-ratio:1}#envCookie img{rotate:-8deg;filter:drop-shadow(0 5px 5px #3b1a0b99);transition:rotate .35s,scale .35s}
+#env:hover #envCookie img{rotate:4deg;scale:1.06}#env.opening{transform:translateY(-26px) scale(1.12);opacity:0}
+#envName{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);max-width:88%;padding:0 12px;font:700 clamp(21px,6vw,27px)/1.25 Kalam,cursive;color:#4a2430;background:#e2d6c0;border-radius:6px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hint{text-align:center;margin:-4px auto 0;text-shadow:0 1px 8px #000}
+#open h2{font-size:clamp(44px,13vw,64px);color:#ffd591;text-shadow:0 0 30px #ffa53a80}#openNotes{white-space:pre-wrap;overflow-wrap:anywhere;border-top:2px dashed #ffe3b84d;padding-top:14px}
+#pastBox{padding:20px}#past{font-size:20px;margin-top:8px}
 
-.band{background:#232b5a;color:#f3f4fd;padding:36px 0}
-.band .in{width:100%;max-width:1100px;margin-inline:auto;padding-inline:max(4vw,16px);display:grid;gap:18px}
-#foot{padding-block:16px}#family:not([hidden])+#foot{border-top:1px solid #ffffff33}
+.band{padding:0 16px 18px}.band .in{width:100%;max-width:640px;margin-inline:auto;padding:24px 20px;display:grid;gap:16px}#foot .in{padding-block:12px}
 ul{list-style:none;margin:0;padding:0}
-#people li{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff33}
-#people svg{display:block;width:56px;height:56px}
-#people b,#people small{display:block;overflow-wrap:anywhere}#people b{font-size:20px}#people small{font-size:16px;opacity:.88}
-.grow{flex:1 1 220px}#link{max-width:460px}
-dialog{border:0;border-radius:16px;padding:22px 20px;width:min(460px,calc(100vw - 24px));background:#fff;color:var(--ink)}dialog::backdrop{background:#0d1233cc}
-dialog>*+*{margin-top:14px}
-#egg{position:fixed;inset:auto 16px max(18px,env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:#fff;color:var(--ink);border-radius:12px;padding:12px 18px;font-weight:700;box-shadow:0 8px 28px #0006;z-index:5}
+#people li{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:12px 0;border-top:1px solid #ffffff26}
+#people img{display:block;width:60px;height:60px;filter:drop-shadow(0 4px 5px #0008)}
+#people b,#people small{display:block;overflow-wrap:anywhere}#people b{font-size:20px}#people small{font-size:16px;opacity:.85}
+.grow{flex:1 1 200px}
+dialog{padding:22px 20px;width:min(440px,calc(100vw - 24px));color:var(--cream);background:#241d45f2}dialog::backdrop{background:#0a0826c4}dialog>*+*{margin-top:14px}
+#egg{position:fixed;inset:auto 16px max(22px,env(safe-area-inset-bottom));margin:auto;width:fit-content;max-width:calc(100vw - 32px);background:#fff4dc;color:var(--ink);border-radius:16px;padding:13px 20px;font-weight:700;box-shadow:0 10px 30px #000a;z-index:5;animation:up .5s cubic-bezier(.2,.9,.3,1.3)}
+#ele{position:absolute;width:64px;height:64px;min-height:0;padding:0;margin:-32px 0 0 -32px;border-radius:50%;z-index:1}
+.peek #egg{bottom:104px}
+#back{position:fixed;inset:auto 0 max(30px,env(safe-area-inset-bottom));margin:auto;width:fit-content;z-index:3}
 
-@media(max-width:560px){#people li{grid-template-columns:56px minmax(0,1fr)}#people .row{grid-column:2;gap:16px;margin-left:-4px}}
-@media(min-width:820px){.home main{grid-template-columns:minmax(0,1fr) minmax(0,460px);column-gap:56px}.home main>.note,.home header,.home #pastBox{grid-column:1}.home #vHome{grid-column:2;grid-row:1/4}}
-@media(min-width:1000px){body:not(.home) main{max-width:none;margin-top:-20vw;padding-left:24px}body:not(.home) .card,body:not(.home) .note{margin:0;max-width:384px}}
+/* walking in, and peeking out */
+#top,main,.band{transition:opacity .6s,transform .6s}
+.walk #top,.walk main,.walk .band{opacity:0;transform:scale(1.05);pointer-events:none}
+.peek main,.peek .band{display:none}
+@media(max-width:560px){#people li{grid-template-columns:60px minmax(0,1fr)}#people .row{grid-column:2;gap:16px;margin-left:-4px}}
+@media(min-width:900px) and (orientation:landscape){
+ body.out:not(.peek){display:grid;grid-template-columns:min(31vw,430px);align-content:center;gap:22px;min-height:100svh;padding:24px 0 24px max(2.6vw,24px)}
+ body.out:not(.peek) #top{text-align:left;padding:0;min-height:0}body.out:not(.peek) .lead{margin-inline:0}body.out:not(.peek) h1{font-size:clamp(44px,4.9vw,76px)}body.out:not(.peek) main{margin:0;padding:0;max-width:none}
+ body.home:not(.peek) #top{min-height:calc(100svh - 292px)}.home:not(.peek) #bPeek{position:absolute;top:26px;right:26px;margin:0}body.home:not(.peek) #top .lead{max-width:none}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-<div class="scene" id="outside">{{OUTSIDE}}<div class="snow"></div><p id="litNote"></p>
-  <header id="top"><h1>Secret Santa <span id="yr"></span></h1><p class="lead" id="lead">Coming up the path…</p></header>
-</div>
-<div class="scene" id="inside" aria-hidden="true">{{INSIDE}}</div>
+<body class="out">
+<div id="stage"><img id="still" alt="" hidden><canvas id="gl" aria-hidden="true"></canvas><canvas id="fx" aria-hidden="true"></canvas><div id="shade"></div><div id="dim"></div></div>
+<header id="top">
+  <h1>Secret Santa <span id="yr"></span></h1>
+  <p class="lead" id="lead">Coming up the path…</p>
+  <div class="pill" id="lit" hidden><i></i><span id="litText"></span></div>
+  <button type="button" class="pill" id="bPeek" hidden><i></i>Look outside</button>
+</header>
+<button type="button" id="ele" aria-label="A white elephant" hidden></button>
+<button type="button" class="go" id="back" hidden>Go back inside</button>
 
 <main>
   <p class="note" id="note" role="status" hidden></p>
@@ -115,10 +127,7 @@ dialog>*+*{margin-top:14px}
   </form>
 
   <div id="vHome" hidden>
-    <button id="env" type="button" hidden aria-label="Open your envelope">
-      <svg viewBox="0 0 200 140" aria-hidden="true"><rect width="200" height="140" rx="5" fill="#fffaf0"/><path d="M0 0H200V6L108 86Q100 93 92 86L0 6Z" fill="#232445" opacity=".12"/><path d="M2 138 84 72M198 138 116 72" stroke="#232445" stroke-opacity=".15" stroke-width="2"/><path d="M6 0H194Q200 0 197 4L107 80Q100 86 93 80L3 4Q0 0 6 0Z" fill="#fffaf0"/><path d="M3 4 93 80Q100 86 107 80L197 4" fill="none" stroke="#232445" stroke-opacity=".2" stroke-width="1.5"/><path d="M0 54H200M100 0V140" stroke="#fff" stroke-width="3.4"/><path d="M0 54H200M100 0V140" stroke="#c23246" stroke-width="3.4" stroke-dasharray="4.5 5"/></svg>
-      <span id="envCookie"></span><span id="envName"></span>
-    </button>
+    <button id="env" type="button" hidden aria-label="Open your envelope"><img src="/s1/envelope.webp" alt="" width="1100" height="780"><span id="envCookie"></span><span id="envName"></span></button>
     <section class="card" id="open" hidden>
       <div><p>You’re giving to</p><h2 id="openWho"></h2></div>
       <p id="openNotes"></p>
@@ -132,7 +141,7 @@ dialog>*+*{margin-top:14px}
       <div class="row"><button class="go">Save</button><button type="button" id="bCancel">Cancel</button></div>
     </form>
   </div>
-  <div id="pastBox" hidden><h2>Past years</h2><ul id="past"></ul></div>
+  <div id="pastBox" class="card" hidden><h2>Past years</h2><ul id="past"></ul></div>
 </main>
 
 <section class="band" id="family" hidden><div class="in">
@@ -151,11 +160,15 @@ dialog>*+*{margin-top:14px}
   <div class="row"><button type="button" class="go" id="bCopyReset">Copy link</button><button type="button" id="bCloseReset">Done</button></div>
 </dialog>
 <p id="egg" role="status" hidden></p>
+<script nonce="NONCE">const SPOTS={{SPOTS}};</script>
+<script nonce="NONCE">
+{{STAGE}}
+</script>
 
 <script nonce="NONCE">
 {
 const $ = (i) => document.getElementById(i);
-const VIEWS = ["vSignup", "vLogin", "vReset", "vHome"], WINDOWS = 12;
+const VIEWS = ["vSignup", "vLogin", "vReset", "vHome"], WINDOWS = 12, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 let me = null, fresh = false, code = "", token = "", eggTimer;
 
 const api = async (path, body) => {
@@ -183,31 +196,36 @@ const copy = async (input, button) => {
 };
 
 /* outside or inside, and how many windows are lit */
+let lit = 0;
 const show = (v) => {
-  const home = v === "vHome";
+  const home = v === "vHome", moved = document.body.classList.contains("home") !== home;
   for (const x of VIEWS) $(x).hidden = x !== v;
-  document.body.classList.toggle("home", home);
-  if (home) document.querySelector("main").prepend($("top")); else $("outside").append($("top"));
-  $("family").hidden = !(home && me.owner); $("foot").hidden = !home; if (!home) $("pastBox").hidden = true;
+  const swap = () => {
+    document.body.classList.toggle("home", home); document.body.classList.toggle("out", !home); document.body.classList.remove("peek"); $("back").hidden = true;
+    $("family").hidden = !(home && me && me.owner); $("foot").hidden = !home; $("bPeek").hidden = !home; $("lit").hidden = home || !lit; if (!home) $("pastBox").hidden = true;
+  };
+  if (moved && stage.name) { document.body.classList.add("walk"); return stage.go(home ? "inside" : "outside", lit, () => { swap(); scrollTo(0, 0); document.body.classList.remove("walk"); }); }
+  swap(); return stage.go(home ? "inside" : "outside", lit);
 };
 const lights = (n) => {
-  document.querySelectorAll(".lit").forEach((g) => { const w = +g.dataset.w; setTimeout(() => g.classList.toggle("on", w <= n), 350 + w * 170); });
-  $("litNote").textContent = !n ? "The windows are dark tonight. One lights up each time someone saves who they have."
-    : n > WINDOWS ? "Every window’s lit. " + n + " people have saved who they have."
-    : n + (n === 1 ? " window’s" : " windows") + " lit, one for everyone who’s saved who they have.";
+  lit = n; $("litText").textContent = !n ? "" : n > WINDOWS ? "Every window’s lit" : n + (n === 1 ? " window lit" : " windows lit");
+  $("lit").hidden = !n || document.body.classList.contains("home"); if (stage.name === "outside") stage.light(n);
+};
+const peek = (on) => {
+  document.body.classList.add("walk");
+  stage.go(on ? "outside" : "inside", lit, () => {
+    scrollTo(0, 0); document.body.classList.toggle("peek", on); document.body.classList.toggle("out", on); $("bPeek").hidden = on; $("back").hidden = !on; $("lit").hidden = !on || !lit; document.body.classList.remove("walk");
+    if (on) $("lead").textContent = lit ? "One window is lit for everyone who’s saved who they have." : "The windows are dark tonight. One lights up each time someone saves who they have."; else leadHome();
+  });
 };
 /* everyone gets their own iced sugar cookie */
-const ICING = ["#c23246", "#2f7a63", "#5d86b8", "#e58aa0", "#7c62a8", "#f4f4fd"];
 const cookie = (id) => {
   let h = 7; for (const c of id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg"), u = document.createElementNS(ns, "use");
-  s.setAttribute("viewBox", "-50 -50 100 100"); s.setAttribute("aria-hidden", "true");
-  for (const [k, v] of [["href", "#ck" + (h % 7)], ["x", -50], ["y", -50], ["width", 100], ["height", 100], ["color", ICING[(h >>> 4) % ICING.length]]]) u.setAttribute(k, v);
-  s.append(u); return s;
+  const i = new Image(); i.alt = ""; i.src = "/s1/cookie-" + (h % 7) + "-" + ((h >>> 5) % 2) + ".webp"; return i;
 };
 const elephant = () => {
-  $("ele").classList.add("found"); $("egg").textContent = "You found the white elephant! No, you can’t trade it."; $("egg").hidden = false;
-  clearTimeout(eggTimer); eggTimer = setTimeout(() => { $("egg").hidden = true; $("ele").classList.remove("found"); }, 5000);
+  $("egg").textContent = "You found the white elephant! No, you can’t trade it."; $("egg").hidden = false; stage.sparkle(SPOTS[stage.key].elephant);
+  clearTimeout(eggTimer); eggTimer = setTimeout(() => { $("egg").hidden = true; }, 5000);
 };
 
 /* what each screen says */
@@ -216,7 +234,7 @@ const pickMode = (mode) => {
   if (mode === "edit") { const p = me.pick; $("pWho").value = p ? p.person : ""; $("pNotes").value = p ? p.notes : ""; $("hPick").textContent = p ? "Change your answer" : "Who do you have?"; $("bCancel").hidden = !p; $("fPick").querySelector(".err").textContent = ""; }
   if (mode === "open") { $("openWho").textContent = me.pick.person; $("openNotes").textContent = me.pick.notes || "No gift ideas yet."; }
 };
-const leadHome = () => { $("lead").textContent = me.pick ? "Hi " + me.name + ". Warm up by the stove, then tap your envelope to see who you have." : "Hi " + me.name + ". Save who you have, then come back and look any time."; };
+const leadHome = () => { $("lead").textContent = me.pick ? "Hi " + me.name + ". Warm up by the stove, then open your envelope." : "Hi " + me.name + ". Save who you have, then come back and look any time."; };
 const home = (d) => {
   me = d.me; fresh = false; $("yr").textContent = d.year;
   leadHome(); $("envName").textContent = me.name; $("envCookie").replaceChildren(cookie(me.id)); $("meMail").textContent = "Signed in as " + me.email;
@@ -224,7 +242,7 @@ const home = (d) => {
   $("pastBox").hidden = !me.past.length;
   $("past").replaceChildren(...me.past.map((p) => el("li", p.year + ": " + p.person)));
   if (me.owner) family(d);
-  show("vHome"); pickMode(me.pick ? "sealed" : "edit"); lights(d.lit);
+  lights(d.lit); show("vHome"); pickMode(me.pick ? "sealed" : "edit");
 };
 const family = (d) => {
   $("link").value = location.origin + "/#join=" + d.code;
@@ -276,10 +294,11 @@ form("fPick", async () => {
 
 /* buttons */
 document.addEventListener("click", (e) => { const b = e.target.closest("[data-go]"); if (b) show(b.dataset.go === "login" ? "vLogin" : "vSignup"); });
-$("ele").addEventListener("click", (e) => { elephant(); if (e.detail) $("ele").blur(); });
-$("ele").addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elephant(); } });
-$("env").onclick = () => { pickMode("open"); $("bHide").focus(); };
-$("bHide").onclick = () => { pickMode("sealed"); $("env").focus(); };
+$("ele").onclick = elephant;
+$("bPeek").onclick = () => peek(true);
+$("back").onclick = () => peek(false);
+$("env").onclick = () => { $("env").classList.add("opening"); setTimeout(() => { $("env").classList.remove("opening"); pickMode("open"); $("bHide").focus({ preventScroll: true }); $("open").scrollIntoView({ block: "nearest", behavior: "smooth" }); }, calm ? 0 : 330); };
+$("bHide").onclick = () => { pickMode("sealed"); $("env").focus({ preventScroll: true }); scrollTo({ top: 0, behavior: calm ? "auto" : "smooth" }); };
 $("bEdit").onclick = () => { pickMode("edit"); $("pWho").focus(); };
 $("bCancel").onclick = () => pickMode("sealed");
 $("bCopy").onclick = () => copy($("link"), $("bCopy"));
